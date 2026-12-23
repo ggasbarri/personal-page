@@ -33,6 +33,11 @@ same Cloudflare account, Pages auto-created the proxied DNS record and provision
 
 - `_headers` — security headers for all routes plus a long immutable cache for `/assets/*`.
   Cloudflare Pages applies these automatically from the output root.
+- `_redirects` — sends the repo's internal files (docs, agent and tool config) to `/`. The
+  output directory is the repo root, so every tracked file is deployed; add a line here for
+  each new internal file. Pages follows these rules even when a file exists at the path.
+  This is not a security control: an encoded path (`/PRODUCT%2Emd`) can get past it, and the
+  repo is public. Never commit private text.
 
 ## Verify a deploy
 

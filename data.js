@@ -1,33 +1,20 @@
-/* Content for "Ask Gianfranco".
-
-   The thread is sequenced as a first-person story (David JP Phillips
-   structure): a human hook, tension, development, a quiet personal dip, then
-   payoff. Each story beat carries:
-     kicker  chapter label shown atop the answer
-     mood    drives the ambient temperature of the whole app
+/* Content for "Ask Gianfranco": a first-person story (David JP Phillips
+   structure: hook, tension, development, a quiet dip, payoff). Each beat has:
+     kicker  chapter label above the answer
+     mood    ambient temperature of the whole app
      next    id of the next beat
-     hook    cliffhanger label for the "continue" button (opens the next loop)
-     meta    answer-bubble footer label (e.g. "from my work"); optional,
-             falls back to "from my work" in messages.js when absent
+     hook    label of the "continue" button
+     meta    optional bubble footer; messages.js defaults to "from my work"
    Beats flagged extra:true (toolkit, timeline) sit off the story rail.
 
-   Voice: accurate and understated. Gian collaborates, aligns, and shapes
-   decisions across teams; he does not overclaim specific work examples. No
-   job titles. Let scope imply level. Keep prose short; bold only the words
-   that matter. Authored, trusted HTML only (see security note in main.js). */
+   Voice: accurate and understated. No job titles. Keep prose short; bold
+   only the words that matter. Authored, trusted HTML only. */
 
-/* =========================================================================
-   APP_DATA — per-app content. Structured so each app is a sibling key.
-   Terminal owns the stack deep-dive; Maps will own path; Ledger owns econ.
-   All content follows the same voice rules as ASK_DATA (see header above):
-   accurate and understated, no titles, let scope imply level.
-   ========================================================================= */
+/* APP_DATA: per-app content, one sibling key per app. Same voice as above. */
 window.APP_DATA = {
-  /* Lock screen — notification teasers for unvisited apps. Shape mirrors
-     buildNotif() in messages.js: {app, icon, title, body, time}.
-     Icon keys must exist in the ICON map (guild|hire|mentee|doc); doc is the
-     safe fallback for anything without a dedicated glyph. Tone: understated,
-     intriguing — each card is a door, not a spoiler. */
+  /* Lock screen: teasers for unvisited apps. Shape mirrors buildNotif() in
+     messages.js. Icon keys must exist in the ICON map (guild|hire|mentee|doc);
+     doc is the fallback. Each card is a door, not a spoiler. */
   lock: {
     notifications: [
       { id: "messages", app: "Messages", icon: "doc",    title: "Gian · 1 new message",          body: "who are you?",                       time: "now" },
@@ -42,14 +29,10 @@ window.APP_DATA = {
     ]
   },
 
-  /* Maps — the Venezuela→Portugal journey. Stops are chronological; x/y are
-     0–1 fractions over the map viewBox (0,0 top-left → 1,1 bottom-right). They
-     sit along the route arc: the first on the Venezuela landmass (bottom-left),
-     the last on Iberia (top-right) near Aveiro, the middle ones spaced over the
-     ocean — chapters of a journey, not city claims. `place` is set only where
-     geography is certain; employers with unknown locations carry org + role
-     only (honest: no invented cities). `today:true` flags the live final stop.
-     Voice: understated, lowercase-ish, accurate. */
+  /* Maps: the Venezuela→Portugal journey, in time order. x/y are 0–1 fractions
+     of the map viewBox (0,0 top-left): first stop on Venezuela, last near Aveiro,
+     the rest spaced over the ocean as chapters, not city claims. Set `place` only
+     where the location is certain. `today:true` flags the live final stop. */
   maps: {
     routeCaption: "≈7,000 km, one direction",
     stops: [

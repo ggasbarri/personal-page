@@ -1,0 +1,16 @@
+# The output directory is the repo root, so every tracked file is deployed.
+# These rules send the internal ones to the home page, even though a file exists
+# at the path. Add a line for each new internal file or folder. This is not a
+# security control: an encoded path can get past it, and the repo is public.
+/PRODUCT.md           /  302
+/DESIGN.md            /  302
+/README.md            /  302
+/DEPLOY.md            /  302
+/AGENTS.md            /  302
+/CLAUDE.md            /  302
+/factory.config.json  /  302
+/.gitignore           /  302
+/.gitattributes       /  302
+/docs/*               /  302
+/.github/*            /  302
+/.codex/*             /  302

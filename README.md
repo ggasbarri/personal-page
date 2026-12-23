@@ -4,7 +4,9 @@ The personal page of **Gianfranco Gasbarri**, built as a fake phone OS you can a
 
 A hand-authored static site. No build step, no dependencies, no framework.
 
-> **Before editing any copy, read the Positioning rules in [PRODUCT.md](PRODUCT.md):** accuracy over impressiveness (no overstating specific work examples), no job title and never the word "Staff" on the page, staff-level implied only through scope, and keep text short.
+> **Before editing any copy, read the Writing rules in [PRODUCT.md](PRODUCT.md):** accurate, understated, short, no job titles.
+>
+> **This repo is public and every tracked file is deployed.** Keep private notes out of it, and add any new internal file to [`_redirects`](_redirects).
 
 ## Run locally
 
