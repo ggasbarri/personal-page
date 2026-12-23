@@ -1,0 +1,203 @@
+/* One screen, one typeface, two colors. The page gets quieter as it says more. */
+@font-face {
+  font-family: Archivo;
+  src: url(assets/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Registered so the ground can fade between stops. */
+@property --ground { syntax: "<color>"; inherits: true; initial-value: #ffd83d; }
+
+:root {
+  color-scheme: light;
+  --ink: #17140a;
+  --ground: #fff6cf;
+  --edge: clamp(1.125rem, 3vw, 2.75rem);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: var(--ground);
+  color: var(--ink);
+  transition: --ground 600ms var(--ease);
+}
+:root[data-stop="1"] { --ground: #ffd83d; }
+:root[data-stop="2"] { --ground: #ffe26b; }
+:root[data-stop="3"] { --ground: #ffec9e; }
+:root[data-stop="4"] { --ground: #fff6cf; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font: 450 1.0625rem/1.4 Archivo, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem var(--edge) 0;
+}
+.top h1 { font-size: 1.0625rem; font-weight: 700; }
+.top nav { display: flex; gap: 1.25rem; }
+.top a { padding: 0.65rem 0; font-weight: 600; }
+
+/* ---------- the text ---------- */
+
+main {
+  --cols: 1;
+  --lede: 2;
+  flex: 1;
+  width: 100%;
+  padding: 1rem var(--edge) 1.75rem;
+  font-size: var(--size, 1.125rem);
+  line-height: 1.38;
+  overflow-wrap: break-word;
+}
+.lede {
+  font-size: calc(var(--lede) * 1em);
+  font-weight: 780;
+  font-stretch: 82%;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.lede img {
+  display: inline-block;
+  width: 0.86em;
+  height: 0.86em;
+  border-radius: 50%;
+  vertical-align: -0.1em;
+}
+.rest { columns: var(--cols); column-gap: 2.2em; margin-top: 1.4em; }
+.rest section { break-inside: avoid; padding-bottom: 1.05em; }
+.rest section { scroll-margin-top: 1rem; }
+.rest section:focus { outline: none; }
+.rest section:focus h2 { text-decoration: underline; text-decoration-thickness: 0.16em; text-underline-offset: 0.16em; }
+h2 { font-size: 1em; font-weight: 800; }
+.rest p { text-wrap: pretty; }
+dl > div { display: grid; grid-template-columns: 6.2em 1fr; padding-bottom: 0.2em; }
+dt { font-variant-numeric: tabular-nums; }
+
+[data-stop="1"] main { --lede: 1; }
+[data-stop="1"] .lede { font-weight: 850; font-stretch: 70%; line-height: 0.9; letter-spacing: -0.022em; word-spacing: 0.05em; }
+[data-stop="1"] .rest { display: none; }
+[data-stop="2"] main { --lede: 1.7; line-height: 1.25; }
+[data-stop="3"] main { --lede: 1.9; }
+
+@media (min-width: 700px) {
+  main { --cols: 2; --lede: 2.4; }
+  [data-stop="2"] main { --cols: 1; --lede: 1.6; }
+  [data-stop="3"] main { --lede: 2.3; }
+}
+@media (min-width: 1000px) {
+  main { --cols: 3; }
+  [data-stop="3"] main { --cols: 3; }
+  [data-stop="4"] main { --lede: 2; }
+}
+@media (min-width: 1500px) { [data-stop="4"] main { --cols: 4; } }
+
+/* Hidden until the first fit. The animation shows it anyway if page.js never runs. */
+.js:not([data-ready]) main { visibility: hidden; animation: show 0s 2.5s forwards; }
+@keyframes show { to { visibility: visible; } }
+
+.w { display: inline-block; transform-origin: 0 0; will-change: transform; }
+
+/* ---------- the dial ---------- */
+
+.dial {
+  --rise: 5.5rem;
+  position: sticky;
+  bottom: 0;
+  padding-top: var(--rise);
+  color: var(--ground);
+}
+.dial[hidden] { display: none; }
+.dial fieldset {
+  border: 0;
+  background: var(--ink);
+  padding: 0.25rem 0 max(0.9rem, env(safe-area-inset-bottom));
+}
+.curve { position: absolute; top: 0; left: 0; width: 100%; height: calc(var(--rise) + 1px); fill: var(--ink); overflow: visible; pointer-events: none; }
+.knob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--ground);
+  border: 0.32rem solid var(--ink);
+  offset-rotate: 0deg;
+  pointer-events: none;
+}
+[data-ready] .knob { transition: offset-distance 600ms var(--ease); }
+
+legend { float: left; padding: 0 var(--edge) 0.35rem; font-weight: 700; }
+.stops { clear: both; display: grid; grid-template-columns: repeat(4, 1fr); touch-action: pan-y; }
+.stops label { position: relative; display: grid; place-items: center; min-height: 3.25rem; cursor: pointer; font-weight: 600; user-select: none; -webkit-user-select: none; }
+.stops input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.stops span { padding: 0.15em 0.5em; border-radius: 0.25em; }
+.stops label:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.stops input:checked + span { background: var(--ground); color: var(--ink); text-decoration: none; }
+.stops input:focus-visible + span { outline: 3px solid var(--ground); outline-offset: 3px; }
+
+/* On a wide screen this sits in the empty corner above the curve. */
+.skip { position: relative; z-index: 1; align-self: flex-end; height: 3rem; margin: 0 var(--edge) -3rem; }
+.skip button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0.2em 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+}
+.skip button:hover { text-decoration-thickness: 0.16em; }
+.note { float: right; padding: 0 var(--edge) 0.35rem; }
+
+/* When a stop has to scroll, the text needs the room more than the curve does. */
+[data-scrolls] .dial { --rise: 0rem; }
+[data-scrolls] .dial fieldset { padding-top: 0.75rem; }
+[data-scrolls] :is(.curve, .knob) { display: none; }
+[data-scrolls] .skip { margin-bottom: 0; }
+
+#screen { position: fixed; top: 0; left: 0; width: 0; height: 100svh; visibility: hidden; pointer-events: none; }
+
+@media (max-width: 699px) {
+  .dial { --rise: 3.5rem; }
+  .skip { align-self: auto; height: auto; margin-bottom: 0; }
+  .stops { padding: 0 calc(var(--edge) - 0.5em); }
+  .stops label { min-height: 3rem; font-size: clamp(0.8125rem, 3.8vw, 0.9375rem); white-space: nowrap; }
+  .note { float: left; }
+  .note:empty { display: none; }
+  /* The note takes the question's place, so the dial keeps its height. */
+  fieldset:has(.note:not(:empty)) legend { position: absolute; clip-path: inset(50%); }
+}
+@media (min-width: 700px) {
+  [data-scrolls] .dial fieldset { padding: 0.35rem 0 max(0.35rem, env(safe-area-inset-bottom)); }
+  [data-scrolls] legend { padding: 0.95rem 0 0 var(--edge); }
+  [data-scrolls] .stops { clear: none; margin-left: calc(var(--edge) + 15rem); }
+  [data-scrolls] .note { position: absolute; right: 0; bottom: 100%; color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-ready] .knob { transition: none; }
+}
+
+@media print {
+  :root { --ground: #fff !important; }
+  .dial, #screen { display: none !important; }
+  main { --cols: 2; --lede: 2; font-size: 10.5pt !important; visibility: visible !important; }
+  .rest, main [hidden] { display: block !important; }
+}

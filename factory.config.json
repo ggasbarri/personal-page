@@ -1,0 +1,10 @@
+{
+  "name": "Personal page",
+  "docs": { "roots": ["AGENTS.md", "README.md", "PRODUCT.md", "DESIGN.md", "DEPLOY.md"] },
+  "land": { "checks": ["npm test"] },
+  "slots": {
+    "verification": "README.md#checks",
+    "proofLanes": "README.md#checks"
+  },
+  "ownerCalls": ["new claims about work, people, or numbers", "publishing factory files in this public repository"]
+}
